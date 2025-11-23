@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+    <head>
+
+    </head>
+    <body>
+        <section id="service"></section>
+        <script>
+            let services = '{"service": [' +
+             '{ "name": "AAA", "image": "https://www.teamais.net/wp-content/uploads/2020/08/vet-min.jpg", "des":"aaaaaaaaaaaaaaa", "Price":"$30"},' +
+             '{ "name": "BBB", "image": "https://dccwebsiteimages.s3.ap-south-1.amazonaws.com/services_0012_shutterstock_1040117224_9bdbfa5894.png", "des":"bbbbbbbbbbbbbbb", "Price":"$45"},' +
+             '{ "name": "CCC", "image": "https://www.offermaids.com/blog/wp-content/uploads/2022/09/o3.jpg", "des":"ccccccccccccccc", "Price":"$35"},' +
+             '{ "name": "DDD", "image": "https://media-cdn-v2.laodong.vn/storage/newsportal/2025/3/17/1478131/Thu-Cung-3.jpg", "des":"ddddddddddddddd", "Price":"$40"} ]}';
+            
+            let objServices = JSON.parse(services)
+            let servicesArray = objServices.service;
+
+
+            let htmlContent = "";
+
+
+            let i = 0;
+
+            while (i < servicesArray.length) {
+
+                let item = servicesArray[i];
+                htmlContent += `
+                    <div>
+                        <img src="${item.image}" alt="${item.name}">
+                        <h3>${item.name}</h3>
+                        <p>${item.des}</p>
+                        <p><strong>Price: ${item.Price}</strong></p>
+                    </div>
+                `;
+                i++;
+        }
+        document.getElementById("service").innerHTML = htmlContent
+        </script>
+    </body>
+</html>

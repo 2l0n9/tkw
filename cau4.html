@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Đăng ký dịch vụ chăm sóc thú cưng</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        h2{
+            text-align: center;
+        }
+        .container{
+            max-width: 100%;
+        }
+        input, select, textarea{
+            width: 100%;
+        }
+        textarea{
+            height: 100%;
+        }
+        input[type="submit"]{
+            width: 10%;
+        }
+        @media (min-width: 1024px) {
+            .container {
+            max-width: 968px;
+            }
+        }
+        @media (min-width: 1440px) {
+            .container {
+            max-width: 1280px;
+            }
+        }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Đăng ký dịch vụ chăm sóc thú cưng</h2>
+
+        <form id="registrationForm" onsubmit="return validateForm()">
+        <label for="fullname">Họ và tên:</label><br>
+        <input type="text" id="fullname" name="fullname"><br>
+        <span id="fullnameError" class="error"></span><br>
+
+        <label for="email">Email:</label><br>
+        <input type="text" id="email" name="email"><br>
+        <span id="emailError" class="error"></span><br>
+
+        <label for="phone">Số điện thoại:</label><br>
+        <input type="number" id="phone" name="phone"><br>
+        <span id="phoneError" class="error"></span><br>
+
+        <label for="petType">Loại thú cưng:</label><br>
+        <select name="petType" id="petType">
+            <option value="petType" selected disabled>--Select Pet--</option>
+            <option value="cat">Cat</option>
+            <option value="dog">Dog</option>
+            <option value="mouse">Mouse</option>
+        </select>
+        <span id="petTypeError" class="error"></span><br>
+
+        <label for="description">Mô tả chi tiết nhu cầu:</label><br>
+        <textarea id="description" name="description"></textarea><br>
+        <span id="descriptionError" class="error"></span><br>
+
+        <input type="submit" value="Đăng ký">
+        </form>
+    </div>
+
+
+<script>
+function validateForm() {
+  let fullname = document.getElementById("fullname").value;
+  let email = document.getElementById("email").value;
+  let phone = document.getElementById("phone").value;
+  let petType = document.getElementById("petType").value;
+  let description = document.getElementById("description").value;
+  let isValid = true;
+
+  document.getElementById("fullnameError").innerHTML = "";
+  document.getElementById("emailError").innerHTML = "";
+  document.getElementById("phoneError").innerHTML = "";
+  document.getElementById("petTypeError").innerHTML = "";
+  document.getElementById("descriptionError").innerHTML = "";
+
+  if (fullname == "") {
+    document.getElementById("fullnameError").innerHTML = "Vui lòng nhập họ và tên.";
+    isValid = false;
+  }
+
+  if (email == "") {
+    document.getElementById("emailError").innerHTML = "Vui lòng nhập email.";
+    isValid = false;
+  } else if (!email.includes("@")) {
+    document.getElementById("emailError").innerHTML = "Email phải chứa ký tự @.";
+    isValid = false;
+  }
+
+  if (phone == "") {
+    document.getElementById("phoneError").innerHTML = "Vui lòng nhập số điện thoại.";
+    isValid = false;
+  }
+
+  if (petType == "") {
+    document.getElementById("petTypeError").innerHTML = "Vui lòng nhập loại thú cưng.";
+    isValid = false;
+  }
+
+  if (description == "") {
+    document.getElementById("descriptionError").innerHTML = "Vui lòng nhập mô tả chi tiết nhu cầu.";
+    isValid = false;
+  }
+
+  return isValid;
+}
+</script>
+
+</body>
+</html>
